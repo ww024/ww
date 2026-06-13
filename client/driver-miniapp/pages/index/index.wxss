@@ -1,0 +1,238 @@
+/* pages/index/index.wxss */
+.driver-index {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.status-bar {
+  background-color: #fff;
+  padding: 20rpx 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.status-info {
+  flex: 1;
+}
+
+.status-text {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5rpx;
+}
+
+.status-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.map-container {
+  flex: 1;
+  position: relative;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+}
+
+.location-btn {
+  position: absolute;
+  right: 30rpx;
+  bottom: 30rpx;
+  width: 80rpx;
+  height: 80rpx;
+  background-color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.location-btn cover-image {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.order-panel {
+  background-color: #fff;
+  border-radius: 30rpx 30rpx 0 0;
+  padding: 30rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.panel-header .title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.panel-header .count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.order-item {
+  background-color: #f8f8f8;
+  border-radius: 16rpx;
+  padding: 20rpx;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.order-no {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.distance {
+  font-size: 24rpx;
+  color: #27AE60;
+  font-weight: bold;
+}
+
+.order-route {
+  margin-bottom: 15rpx;
+}
+
+.route-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-right: 15rpx;
+}
+
+.dot.start {
+  background-color: #27AE60;
+}
+
+.dot.end {
+  background-color: #E74C3C;
+}
+
+.location {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.route-line {
+  width: 2rpx;
+  height: 20rpx;
+  background-color: #ddd;
+  margin-left: 7rpx;
+  margin-bottom: 10rpx;
+}
+
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 15rpx;
+  border-top: 1rpx solid #e0e0e0;
+}
+
+.passenger-info {
+  display: flex;
+  gap: 20rpx;
+}
+
+.passenger-count,
+.scheduled-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.order-actions {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.price {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #27AE60;
+}
+
+.accept-btn {
+  background-color: #27AE60;
+  color: #fff;
+  font-size: 24rpx;
+  padding: 10rpx 30rpx;
+  border-radius: 20rpx;
+  border: none;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60rpx 0;
+}
+
+.empty-state image {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+.empty-state text {
+  display: block;
+  font-size: 28rpx;
+  color: #999;
+}
+
+.current-order-tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #27AE60;
+  color: #fff;
+  padding: 20rpx 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+}
+
+.tip-text {
+  font-size: 28rpx;
+}
+
+.arrow {
+  width: 24rpx;
+  height: 24rpx;
+}

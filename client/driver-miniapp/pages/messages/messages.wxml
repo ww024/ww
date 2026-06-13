@@ -1,0 +1,27 @@
+<!--pages/messages/messages.wxml-->
+<view class="messages-page">
+  <view class="message-list">
+    <view class="message-item" wx:for="{{messages}}" wx:key="id" bindtap="viewMessage" data-id="{{item.id}}">
+      <view class="message-icon {{item.type}}">
+        <text class="icon-text">{{item.icon}}</text>
+      </view>
+      <view class="message-content">
+        <view class="message-header">
+          <text class="message-title">{{item.title}}</text>
+          <text class="message-time">{{item.time}}</text>
+        </view>
+        <text class="message-desc">{{item.description}}</text>
+        <view class="message-badge" wx:if="{{item.unread}}">未读</view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{messages.length === 0}}">
+      <image src="/assets/images/logo.png" class="empty-icon" mode="aspectFit" />
+      <text class="empty-text">暂无消息</text>
+    </view>
+  </view>
+
+  <view class="clear-btn-container">
+    <button class="clear-btn" bindtap="clearMessages">清空消息</button>
+  </view>
+</view>

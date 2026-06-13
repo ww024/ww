@@ -1,0 +1,44 @@
+<!--pages/return-orders/return-orders.wxml-->
+<view class="return-orders-page">
+  <view class="header-info">
+    <text class="header-title">返程订单匹配</text>
+    <text class="header-desc">为您匹配返程路线附近的订单，减少空驶</text>
+  </view>
+
+  <view class="current-location">
+    <text class="location-label">当前位置</text>
+    <text class="location-text">{{currentLocation}}</text>
+  </view>
+
+  <view class="return-orders-list">
+    <view class="order-item" wx:for="{{returnOrders}}" wx:key="id" bindtap="viewOrderDetail" data-id="{{item.id}}">
+      <view class="order-header">
+        <text class="order-no">{{item.orderNo}}</text>
+        <text class="order-distance">{{item.distance}}</text>
+      </view>
+      <view class="order-route">
+        <view class="route-item">
+          <view class="dot start"></view>
+          <text class="route-text">{{item.startLocation}}</text>
+        </view>
+        <view class="route-item">
+          <view class="dot end"></view>
+          <text class="route-text">{{item.endLocation}}</text>
+        </view>
+      </view>
+      <view class="order-footer">
+        <view class="price-info">
+          <text class="original-price">原价 ¥{{item.originalPrice}}</text>
+          <text class="discount-price">返程价 ¥{{item.discountPrice}}</text>
+        </view>
+        <button class="btn-accept" bindtap="acceptReturnOrder" data-id="{{item.id}}">接单</button>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{returnOrders.length === 0}}">
+      <image src="/assets/images/logo.png" class="empty-icon" mode="aspectFit" />
+      <text class="empty-text">暂无返程订单</text>
+      <text class="empty-desc">完成订单后自动匹配返程订单</text>
+    </view>
+  </view>
+</view>

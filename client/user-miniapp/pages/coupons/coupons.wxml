@@ -1,0 +1,33 @@
+<!--pages/coupons/coupons.wxml-->
+<view class="coupons-page">
+  <view class="tabs">
+    <view class="tab {{activeTab === 'available' ? 'active' : ''}}" bindtap="switchTab" data-tab="available">可用优惠券</view>
+    <view class="tab {{activeTab === 'used' ? 'active' : ''}}" bindtap="switchTab" data-tab="used">已使用</view>
+    <view class="tab {{activeTab === 'expired' ? 'active' : ''}}" bindtap="switchTab" data-tab="expired">已过期</view>
+  </view>
+
+  <view class="coupon-list">
+    <view class="coupon-item {{item.status}}" wx:for="{{coupons}}" wx:key="id">
+      <view class="coupon-left">
+        <text class="coupon-value">¥{{item.value}}</text>
+        <text class="coupon-condition">满{{item.minAmount}}可用</text>
+      </view>
+      <view class="coupon-divider"></view>
+      <view class="coupon-right">
+        <text class="coupon-name">{{item.name}}</text>
+        <text class="coupon-desc">{{item.description}}</text>
+        <text class="coupon-time">{{item.startTime}} - {{item.endTime}}</text>
+        <button class="btn-use" wx:if="{{item.status === 'available'}}" bindtap="useCoupon" data-id="{{item.id}}">立即使用</button>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{coupons.length === 0}}">
+      <image src="/assets/images/logo.png" class="empty-icon" mode="aspectFit" />
+      <text class="empty-text">暂无优惠券</text>
+    </view>
+  </view>
+
+  <view class="get-coupon-btn">
+    <button class="btn-get" bindtap="getCoupon">领取优惠券</button>
+  </view>
+</view>

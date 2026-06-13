@@ -1,0 +1,62 @@
+<!--pages/order-detail/order-detail.wxml-->
+<view class="order-detail-page">
+  <view class="status-card">
+    <view class="status-icon">
+      <image src="/assets/images/logo.png" mode="aspectFit" />
+    </view>
+    <text class="status-text">{{orderStatus}}</text>
+    <text class="status-desc">{{statusDesc}}</text>
+  </view>
+
+  <view class="order-info-card">
+    <view class="card-title">订单信息</view>
+    <view class="info-row">
+      <text class="label">订单编号</text>
+      <text class="value">{{orderNo}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">起点</text>
+      <text class="value">{{startLocation}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">终点</text>
+      <text class="value">{{endLocation}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">乘客数量</text>
+      <text class="value">{{passengerCount}}人</text>
+    </view>
+    <view class="info-row">
+      <text class="label">出发时间</text>
+      <text class="value">{{scheduledTime}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">订单金额</text>
+      <text class="value price">¥{{price}}</text>
+    </view>
+  </view>
+
+  <view class="driver-card" wx:if="{{driverInfo}}">
+    <view class="card-title">司机信息</view>
+    <view class="driver-info">
+      <image src="{{driverInfo.avatar}}" class="driver-avatar" />
+      <view class="driver-detail">
+        <text class="driver-name">{{driverInfo.name}}</text>
+        <text class="driver-car">{{driverInfo.carModel}} · {{driverInfo.carNo}}</text>
+        <view class="driver-rating">
+          <text class="rating-text">评分: {{driverInfo.rating}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="contact-btns">
+      <button class="btn-phone" bindtap="callDriver">
+        <text>拨打电话</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="action-btns">
+    <button class="btn-cancel" wx:if="{{canCancel}}" bindtap="cancelOrder">取消订单</button>
+    <button class="btn-pay" wx:if="{{needPay}}" bindtap="payOrder">立即支付</button>
+  </view>
+</view>

@@ -1,0 +1,68 @@
+<!--pages/vehicle/vehicle.wxml-->
+<view class="vehicle-page">
+  <view class="vehicle-card">
+    <view class="card-title">车辆信息</view>
+    <view class="info-row">
+      <text class="label">车牌号</text>
+      <text class="value">{{vehicleInfo.carNo}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">车型</text>
+      <text class="value">{{vehicleInfo.carModel}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">颜色</text>
+      <text class="value">{{vehicleInfo.carColor}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">座位数</text>
+      <text class="value">{{vehicleInfo.seats}}座</text>
+    </view>
+    <view class="info-row">
+      <text class="label">车辆状态</text>
+      <text class="value status-{{vehicleInfo.status}}">{{vehicleInfo.statusText}}</text>
+    </view>
+  </view>
+
+  <view class="license-card">
+    <view class="card-title">证件信息</view>
+    <view class="info-row">
+      <text class="label">驾驶证号</text>
+      <text class="value">{{licenseInfo.driverLicense}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">驾驶证有效期</text>
+      <text class="value">{{licenseInfo.driverLicenseExpiry}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">行驶证号</text>
+      <text class="value">{{licenseInfo.vehicleLicense}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">行驶证有效期</text>
+      <text class="value">{{licenseInfo.vehicleLicenseExpiry}}</text>
+    </view>
+  </view>
+
+  <view class="photo-section">
+    <view class="section-title">证件照片</view>
+    <view class="photo-grid">
+      <view class="photo-item">
+        <image src="{{vehicleInfo.driverLicensePhoto}}" class="photo" mode="aspectFill" />
+        <text class="photo-label">驾驶证</text>
+      </view>
+      <view class="photo-item">
+        <image src="{{vehicleInfo.vehicleLicensePhoto}}" class="photo" mode="aspectFill" />
+        <text class="photo-label">行驶证</text>
+      </view>
+      <view class="photo-item">
+        <image src="{{vehicleInfo.carPhoto}}" class="photo" mode="aspectFill" />
+        <text class="photo-label">车辆照片</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-btns">
+    <button class="btn-update" bindtap="updateVehicleInfo">更新车辆信息</button>
+  </view>
+</view>

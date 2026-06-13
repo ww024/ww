@@ -1,0 +1,36 @@
+<!--pages/order/order.wxml-->
+<view class="order-page">
+  <view class="order-header">
+    <text class="title">确认订单</text>
+  </view>
+
+  <view class="order-info">
+    <view class="info-item">
+      <text class="label">起点</text>
+      <text class="value">{{startLocation}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">终点</text>
+      <text class="value">{{endLocation}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">乘客数量</text>
+      <text class="value">{{passengerCount}}人</text>
+    </view>
+    <view class="info-item">
+      <text class="label">出发时间</text>
+      <text class="value">{{scheduledTime || '现在出发'}}</text>
+    </view>
+    <view class="info-item" wx:if="{{remark}}">
+      <text class="label">备注</text>
+      <text class="value">{{remark}}</text>
+    </view>
+  </view>
+
+  <view class="price-section">
+    <text class="label">预估价格</text>
+    <text class="price">¥{{estimatedPrice}}</text>
+  </view>
+
+  <button class="confirm-btn" bindtap="confirmOrder">确认下单</button>
+</view>

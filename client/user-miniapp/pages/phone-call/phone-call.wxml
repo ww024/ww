@@ -1,0 +1,55 @@
+<!--pages/phone-call/phone-call.wxml-->
+<view class="phone-call-page">
+  <view class="header">
+    <image src="/assets/images/logo.png" class="logo" mode="aspectFit" />
+    <text class="title">电话叫车服务</text>
+    <text class="subtitle">专为老年人设计，一键拨打叫车热线</text>
+  </view>
+
+  <view class="phone-card">
+    <view class="phone-number">
+      <text class="number">400-888-8888</text>
+      <text class="label">叫车热线</text>
+    </view>
+    <button class="call-btn" bindtap="makePhoneCall">
+      <text class="btn-icon">📞</text>
+      <text class="btn-text">立即拨打</text>
+    </button>
+  </view>
+
+  <view class="service-info">
+    <view class="info-title">服务说明</view>
+    <view class="info-item">
+      <text class="info-label">服务时间</text>
+      <text class="info-value">24小时全天候服务</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">服务范围</text>
+      <text class="info-value">县城及周边村镇</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">收费标准</text>
+      <text class="info-value">起步价5元，按距离计费</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">支付方式</text>
+      <text class="info-value">现金、微信支付</text>
+    </view>
+  </view>
+
+  <view class="tips">
+    <view class="tips-title">温馨提示</view>
+    <view class="tips-item">
+      <text>• 拨打电话后，客服人员会为您安排车辆</text>
+    </view>
+    <view class="tips-item">
+      <text>• 请准确告知您的上车地点和目的地</text>
+    </view>
+    <view class="tips-item">
+      <text>• 司机到达后会电话联系您</text>
+    </view>
+    <view class="tips-item">
+      <text>• 如有特殊需求（如轮椅、拐杖），请提前说明</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,36 @@
+<!--pages/orders/orders.wxml-->
+<view class="orders-page">
+  <view class="tabs">
+    <view class="tab {{activeTab === 'ongoing' ? 'active' : ''}}" bindtap="switchTab" data-tab="ongoing">进行中</view>
+    <view class="tab {{activeTab === 'completed' ? 'active' : ''}}" bindtap="switchTab" data-tab="completed">已完成</view>
+    <view class="tab {{activeTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">全部</view>
+  </view>
+
+  <view class="order-list">
+    <view class="order-item" wx:for="{{orders}}" wx:key="id" bindtap="viewOrderDetail" data-id="{{item.id}}">
+      <view class="order-header">
+        <text class="order-no">{{item.orderNo}}</text>
+        <text class="order-status status-{{item.status}}">{{item.statusText}}</text>
+      </view>
+      <view class="order-route">
+        <view class="route-item">
+          <view class="dot start"></view>
+          <text class="route-text">{{item.startLocation}}</text>
+        </view>
+        <view class="route-item">
+          <view class="dot end"></view>
+          <text class="route-text">{{item.endLocation}}</text>
+        </view>
+      </view>
+      <view class="order-footer">
+        <text class="order-time">{{item.createTime}}</text>
+        <text class="order-price">¥{{item.price}}</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{orders.length === 0}}">
+      <image src="/assets/images/logo.png" class="empty-icon" mode="aspectFit" />
+      <text class="empty-text">暂无订单</text>
+    </view>
+  </view>
+</view>

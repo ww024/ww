@@ -1,0 +1,76 @@
+<!--pages/addresses/addresses.wxml-->
+<view class="addresses-page">
+  <view class="address-list">
+    <view class="address-item" wx:for="{{addresses}}" wx:key="id">
+      <view class="address-content" bindtap="selectAddress" data-id="{{item.id}}">
+        <view class="address-header">
+          <text class="address-name">{{item.name}}</text>
+          <text class="address-tag {{item.tag}}">{{item.tagText}}</text>
+        </view>
+        <view class="address-detail">
+          <text class="address-text">{{item.address}}</text>
+        </view>
+      </view>
+      <view class="address-actions">
+        <view class="action-btn" bindtap="editAddress" data-id="{{item.id}}">
+          <text class="action-icon">✏️</text>
+          <text class="action-text">编辑</text>
+        </view>
+        <view class="action-btn" bindtap="deleteAddress" data-id="{{item.id}}">
+          <text class="action-icon">🗑️</text>
+          <text class="action-text">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{addresses.length === 0}}">
+    <image src="/assets/images/logo.png" class="empty-icon" mode="aspectFit" />
+    <text class="empty-text">暂无常用地址</text>
+    <text class="empty-desc">添加常用地址，快速下单</text>
+  </view>
+
+  <view class="add-btn-container">
+    <button class="add-btn" bindtap="addAddress">
+      <text class="btn-icon">+</text>
+      <text class="btn-text">添加常用地址</text>
+    </button>
+  </view>
+</view>
+
+<!-- 添加/编辑地址弹窗 -->
+<view class="address-modal" wx:if="{{showModal}}">
+  <view class="modal-mask" bindtap="hideModal"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">{{modalTitle}}</text>
+      <text class="modal-close" bindtap="hideModal">×</text>
+    </view>
+    <view class="modal-body">
+      <view class="form-item">
+        <text class="form-label">地址名称</text>
+        <input class="form-input" placeholder="如：家、公司、学校" value="{{formData.name}}" bindinput="onNameInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">详细地址</text>
+        <view class="location-picker" bindtap="chooseLocation">
+          <text class="picker-text {{formData.address ? '' : 'placeholder'}}">{{formData.address || '点击选择地址'}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </view>
+      <view class="form-item">
+        <text class="form-label">地址标签</text>
+        <view class="tag-selector">
+          <view class="tag-item {{formData.tag === 'home' ? 'active' : ''}}" bindtap="selectTag" data-tag="home">家</view>
+          <view class="tag-item {{formData.tag === 'company' ? 'active' : ''}}" bindtap="selectTag" data-tag="company">公司</view>
+          <view class="tag-item {{formData.tag === 'school' ? 'active' : ''}}" bindtap="selectTag" data-tag="school">学校</view>
+          <view class="tag-item {{formData.tag === 'other' ? 'active' : ''}}" bindtap="selectTag" data-tag="other">其他</view>
+        </view>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="btn-cancel" bindtap="hideModal">取消</button>
+      <button class="btn-confirm" bindtap="saveAddress">保存</button>
+    </view>
+  </view>
+</view>

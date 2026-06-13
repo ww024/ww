@@ -1,0 +1,90 @@
+<!--pages/wallet/wallet.wxml-->
+<view class="wallet-page">
+  <view class="wallet-header">
+    <view class="balance-card">
+      <text class="balance-label">账户余额</text>
+      <text class="balance-value">¥{{balance}}</text>
+      <view class="balance-actions">
+        <button class="btn-recharge" bindtap="recharge">充值</button>
+        <button class="btn-withdraw" bindtap="withdraw">提现</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="wallet-stats">
+    <view class="stat-item">
+      <text class="stat-label">本月消费</text>
+      <text class="stat-value">¥{{monthExpense}}</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-label">累计消费</text>
+      <text class="stat-value">¥{{totalExpense}}</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-label">优惠券</text>
+      <text class="stat-value">{{couponCount}}张</text>
+    </view>
+  </view>
+
+  <view class="transaction-list">
+    <view class="list-header">
+      <text class="list-title">交易记录</text>
+      <text class="list-filter" bindtap="showFilter">筛选</text>
+    </view>
+
+    <view class="transaction-item" wx:for="{{transactions}}" wx:key="id">
+      <view class="transaction-left">
+        <text class="transaction-type">{{item.type}}</text>
+        <text class="transaction-desc">{{item.description}}</text>
+        <text class="transaction-time">{{item.time}}</text>
+      </view>
+      <view class="transaction-right">
+        <text class="transaction-amount {{item.amount > 0 ? 'positive' : 'negative'}}">
+          {{item.amount > 0 ? '+' : ''}}¥{{item.amount}}
+        </text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{transactions.length === 0}}">
+      <image src="/assets/images/logo.png" class="empty-icon" mode="aspectFit" />
+      <text class="empty-text">暂无交易记录</text>
+    </view>
+  </view>
+</view>
+
+<!-- 充值弹窗 -->
+<view class="recharge-modal" wx:if="{{showRechargeModal}}">
+  <view class="modal-mask" bindtap="hideRechargeModal"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">充值金额</text>
+      <text class="modal-close" bindtap="hideRechargeModal">×</text>
+    </view>
+    <view class="modal-body">
+      <view class="recharge-options">
+        <view class="recharge-option {{rechargeAmount === 50 ? 'active' : ''}}" bindtap="selectRechargeAmount" data-amount="50">
+          <text class="option-amount">¥50</text>
+        </view>
+        <view class="recharge-option {{rechargeAmount === 100 ? 'active' : ''}}" bindtap="selectRechargeAmount" data-amount="100">
+          <text class="option-amount">¥100</text>
+          <text class="option-bonus">赠送¥5</text>
+        </view>
+        <view class="recharge-option {{rechargeAmount === 200 ? 'active' : ''}}" bindtap="selectRechargeAmount" data-amount="200">
+          <text class="option-amount">¥200</text>
+          <text class="option-bonus">赠送¥15</text>
+        </view>
+        <view class="recharge-option {{rechargeAmount === 500 ? 'active' : ''}}" bindtap="selectRechargeAmount" data-amount="500">
+          <text class="option-amount">¥500</text>
+          <text class="option-bonus">赠送¥50</text>
+        </view>
+      </view>
+      <view class="custom-amount">
+        <text class="custom-label">自定义金额</text>
+        <input class="custom-input" type="number" placeholder="输入充值金额" value="{{customAmount}}" bindinput="onCustomAmountInput" />
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="btn-confirm" bindtap="confirmRecharge">确认充值</button>
+    </view>
+  </view>
+</view>

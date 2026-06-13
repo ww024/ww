@@ -1,0 +1,49 @@
+<!--pages/settings/settings.wxml-->
+<view class="settings-page">
+  <view class="settings-list">
+    <view class="settings-item" bindtap="toggleNotification">
+      <text class="item-label">消息通知</text>
+      <switch checked="{{notificationEnabled}}" color="#4A90E2" bindchange="onNotificationChange" />
+    </view>
+
+    <view class="settings-item" bindtap="toggleLocation">
+      <text class="item-label">位置服务</text>
+      <switch checked="{{locationEnabled}}" color="#4A90E2" bindchange="onLocationChange" />
+    </view>
+
+    <view class="settings-item" bindtap="clearCache">
+      <text class="item-label">清除缓存</text>
+      <text class="item-value">{{cacheSize}}</text>
+      <text class="item-arrow">›</text>
+    </view>
+
+    <view class="settings-item" bindtap="showAbout">
+      <text class="item-label">关于乡顺行</text>
+      <text class="item-arrow">›</text>
+    </view>
+
+    <view class="settings-item" bindtap="showPrivacy">
+      <text class="item-label">隐私政策</text>
+      <text class="item-arrow">›</text>
+    </view>
+
+    <view class="settings-item" bindtap="showTerms">
+      <text class="item-label">用户协议</text>
+      <text class="item-arrow">›</text>
+    </view>
+
+    <view class="settings-item" bindtap="checkUpdate">
+      <text class="item-label">检查更新</text>
+      <text class="item-value">v1.0.0</text>
+      <text class="item-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="logout-btn">
+    <button class="btn-logout" bindtap="logout">退出登录</button>
+  </view>
+
+  <view class="version-info">
+    <text>乡顺行用户端 v1.0.0</text>
+  </view>
+</view>

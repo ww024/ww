@@ -1,0 +1,121 @@
+<!--pages/index/index.wxml-->
+<view class="index-page">
+  <!-- 地图区域 -->
+  <view class="map-container">
+    <map
+      id="map"
+      longitude="{{longitude}}"
+      latitude="{{latitude}}"
+      scale="{{scale}}"
+      show-location="{{true}}"
+      markers="{{markers}}"
+      bindmarkertap="onMarkerTap"
+      bindregionchange="onRegionChange"
+      class="map"
+    >
+      <!-- 定位按钮 -->
+      <cover-view class="location-btn" bindtap="moveToLocation">
+        <cover-image src="/assets/icons/location.svg" />
+      </cover-view>
+    </map>
+  </view>
+
+  <!-- 下单区域 -->
+  <view class="order-panel">
+    <view class="panel-header">
+      <image src="/assets/images/logo.png" class="logo" mode="aspectFit" />
+      <text class="title">乡顺行</text>
+      <text class="subtitle">便捷 · 安全 · 透明</text>
+    </view>
+
+    <!-- 起点终点 -->
+    <view class="location-inputs">
+      <view class="input-item" bindtap="chooseStartLocation">
+        <view class="dot start"></view>
+        <text class="location-text">{{startLocation || '请选择起点'}}</text>
+        <image src="/assets/icons/right.svg" class="arrow" />
+      </view>
+
+      <view class="input-item" bindtap="chooseEndLocation">
+        <view class="dot end"></view>
+        <text class="location-text">{{endLocation || '请选择终点'}}</text>
+        <image src="/assets/icons/right.svg" class="arrow" />
+      </view>
+    </view>
+
+    <!-- 乘客数量 -->
+    <view class="passenger-count">
+      <text class="label">乘客数量</text>
+      <view class="counter">
+        <view class="btn-minus {{passengerCount <= 1 ? 'disabled' : ''}}" bindtap="decreasePassenger">-</view>
+        <text class="count">{{passengerCount}}</text>
+        <view class="btn-plus {{passengerCount >= 4 ? 'disabled' : ''}}" bindtap="increasePassenger">+</view>
+      </view>
+    </view>
+
+    <!-- 预约时间 -->
+    <view class="schedule-time" bindtap="showTimePicker">
+      <text class="label">出发时间</text>
+      <text class="value">{{scheduledTime || '现在出发'}}</text>
+    </view>
+
+    <!-- 备注 -->
+    <view class="remark-input">
+      <textarea
+        placeholder="备注信息（选填）"
+        value="{{remark}}"
+        bindinput="onRemarkInput"
+        maxlength="100"
+      />
+    </view>
+
+    <!-- 预估价格 -->
+    <view class="price-info" wx:if="{{estimatedPrice > 0}}">
+      <text class="label">预估价格</text>
+      <text class="price">¥{{estimatedPrice}}</text>
+    </view>
+
+    <!-- 下单按钮 -->
+    <button class="order-btn" bindtap="createOrder" disabled="{{!canOrder}}">
+      立即叫车
+    </button>
+
+    <!-- 电话叫车 -->
+    <view class="phone-order">
+      <text>不会使用小程序？</text>
+      <text class="phone-link" bindtap="makePhoneCall">拨打电话叫车</text>
+    </view>
+  </view>
+</view>
+
+<!-- 时间选择器 -->
+<view class="time-picker-modal" wx:if="{{showTimePicker}}">
+  <view class="modal-mask" bindtap="hideTimePicker"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">选择出发时间</text>
+      <text class="modal-close" bindtap="hideTimePicker">×</text>
+    </view>
+    <picker-view indicator-style="height: 50px;" value="{{pickerValue}}" bindchange="onPickerChange">
+      <picker-view-column>
+        <view wx:for="{{years}}" style="line-height: 50px;">{{item}}年</view>
+      </picker-view-column>
+      <picker-view-column>
+        <view wx:for="{{months}}" style="line-height: 50px;">{{item}}月</view>
+      </picker-view-column>
+      <picker-view-column>
+        <view wx:for="{{days}}" style="line-height: 50px;">{{item}}日</view>
+      </picker-view-column>
+      <picker-view-column>
+        <view wx:for="{{hours}}" style="line-height: 50px;">{{item}}时</view>
+      </picker-view-column>
+      <picker-view-column>
+        <view wx:for="{{minutes}}" style="line-height: 50px;">{{item}}分</view>
+      </picker-view-column>
+    </picker-view>
+    <view class="modal-footer">
+      <button class="btn-cancel" bindtap="hideTimePicker">取消</button>
+      <button class="btn-confirm" bindtap="onTimeConfirm">确定</button>
+    </view>
+  </view>
+</view>
